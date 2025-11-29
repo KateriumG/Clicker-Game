@@ -1,0 +1,50 @@
+let points = 0;
+let power = 1;
+let powercost = 10;
+let powerreward = 1;
+
+let isStoreOpen = false;
+
+let Game = document.getElementById("Game");
+let PointsCounter = document.getElementById("PointsCounter");
+let PowerCounter = document.getElementById("PowerCounter");
+let Store = document.getElementById("Store");
+let PowerButton = document.getElementById("AddPower");
+
+function UpdateUI(){
+    PointsCounter.textContent = "Points: " + String(points);
+    PowerCounter.textContent = "Power: " + String(power);
+    PowerButton.textContent = "Add +" + String(powerreward) + "Power<br>Cost: "+ String(powercost) + " Points";
+}
+
+function AddScore(){
+    //Adds points
+    points += power;
+    UpdateUI();
+}
+
+function SwitchStore(){
+    //Opens and closes the store depending on the current state
+    if (isStoreOpen) {
+        Store.style.visibility = "hidden";
+        isStoreOpen = !isStoreOpen;
+        Game.style.float = "none";
+        Game.style.width = "100%";
+
+    } else {
+        Store.style.visibility = "visible";
+        isStoreOpen = !isStoreOpen;
+        Game.style.float = "left";
+        Game.style.width = "50%";
+    }
+}
+
+function AddPower(){
+    if (points>cost){
+        power += 1;
+        points -= 10;
+        cost = power * 10;
+        UpdateUI();
+        PowerCounter.style.visibility = "visible";
+    }
+}

@@ -1,0 +1,35 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: linear-gradient(90deg, #45db89, #4bb5e3);
+    background-size: cover;
+    font-family: 'Montserrat';
+}
+
+#Game {
+    text-align: center;
+    position: relative;
+    float: none;
+}
+
+button {
+    font-family: 'Montserrat';
+}
+
+#Store {
+    float: right;
+    background-color: rgba(255, 255, 255, 0.5);
+    visibility: hidden;
+    width: 50%;
+}
+
+#StoreContents {
+    text-align: center;
+}
+
+#PowerCounter {
+    visibility: hidden;
+}

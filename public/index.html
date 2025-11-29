@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clicker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <div id="Game">
+        <h1 id="PointsCounter">Points: 0</h1>
+        <h1 id="PowerCounter">Power: 1</h1>
+        <button id="GameButton" onclick="AddScore()">Click Me!</button>
+        <button id="StoreButton" onclick="SwitchStore()">Store</button>
+    </div>
+    <div id="Store">
+        <div id="StoreContents">
+            <h1>Store</h1>
+            <button id="AddPower" onclick="AddPower()">Add +1 Power<br>Cost: 10 Points</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
