@@ -14,7 +14,7 @@ let PowerButton = document.getElementById("AddPower");
 function UpdateUI(){
     PointsCounter.textContent = "Points: " + String(points);
     PowerCounter.textContent = "Power: " + String(power);
-    PowerButton.innerHTML = "Add +" + String(powerreward) + "Power<br>Cost: "+ String(powercost) + " Points";
+    PowerButton.innerHTML = "Add +" + String(powerreward) + " Power<br>Cost: "+ String(powercost) + " Points";
 }
 
 function AddScore(){
@@ -42,8 +42,8 @@ function SwitchStore(){
 function AddPower(){
     if (points>powercost || points==powercost){
         power += 1;
-        points -= 10;
-        powercost = power * 10;
+        points -= powercost;
+        powercost = power * 1.5 * 10;
         UpdateUI();
         PowerCounter.style.visibility = "visible";
     }
