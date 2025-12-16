@@ -21,12 +21,17 @@ button {
     margin: 5px;
     font-family: 'Montserrat';
     box-shadow: -2px 2px 0 rgba(72, 72, 72, 0.5);
-    transition: 0.5s ease-out;
+    transition: 0.25s ease-out;
 }
 
 button:hover {
     transform: scale(1.2);
+}
 
+button:active {
+    box-shadow: none;
+    transform: scale(1);
+    background-color: rgb(145, 145, 145);
 }
 
 #Store {

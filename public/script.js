@@ -15,6 +15,16 @@ function UpdateUI(){
     PointsCounter.textContent = "Points: " + String(points);
     PowerCounter.textContent = "Power: " + String(power);
     PowerButton.innerHTML = "Add +" + String(powerreward) + " Power<br>Cost: "+ String(powercost) + " Points";
+    IsAvailable();
+}
+
+function IsAvailable(){
+    //Checks if the player can afford the power upgrade
+    if (points>=powercost){
+        PowerButton.style.backgroundColor = "lightgreen";
+    } else {
+        PowerButton.style.backgroundColor = "white";
+    }
 }
 
 function AddScore(){
