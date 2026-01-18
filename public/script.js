@@ -8,6 +8,8 @@ let autoreward = 0;
 
 let isStoreOpen = false;
 
+let virusEventRequired = 1000;
+
 // HTML elements
 let Game = document.getElementById("Game");
 let PointsCounter = document.getElementById("PointsCounter");
@@ -19,11 +21,47 @@ let AutoCounter = document.getElementById("AutoCounter");
 let SaveButton = document.getElementById("SaveButton");
 let LoadButton = document.getElementById("LoadButton");
 
+// Minigame - Virus Attack! - elements
+
+let VirusNames = [
+    "virus.exe",
+    "malware.bat",
+    "trojan.vbs",
+    "ransomware.dll",
+    "miner.scr",
+    "freeminecraft.exe",
+    "robuxgenerator.exe",
+]
+
+let VirusTitles = [
+    "Hello Sucker",
+    "You've been infected!",
+    "I'm in your system!",
+    "Virus.exe activated!",
+    "Hola Amigo!",
+    "Free Games Inside!",
+    "G'day Mate!",
+]
+
+let VirusPhrases = [
+    "Let me steal your pityful points!",
+    "Stealing your points...",
+    "You can't stop me!",
+    "What a nice collection of points you have!",
+    "Thanks for the fre points!",
+    "You can't catch me!",
+]
+
+let virusInterval = 1500;
+
+let gamey; // Interval variable for the minigame
+
 
 // Update the UI elements with current values
 function UpdateUI(){
     PointsCounter.textContent = "Points: " + String(points);
     PowerCounter.textContent = "Power: " + String(power);
+    AutoCounter.textContent = "Auto-Power: " + String(autoreward) + " Points/sec";
     PowerButton.innerHTML = "Add +" + String(powerreward) + " Power<br>Cost: "+ String(powercost) + " Points";
     IsAvailable();
 }
@@ -46,7 +84,14 @@ function AddScore(){
     //Adds points
     points += power;
     UpdateUI();
-    CreateMinivirus();
+    CheckEvents();
+}
+
+function CheckEvents(){
+    //Checks for special events
+    if (points>=virusEventRequired){
+        VirusMinigame();
+    }
 }
 
 function AddAutoScore(){
@@ -74,9 +119,10 @@ function AddPower(){
 
 function AddAuto(){
     // Adds an auto clicker if the player can afford it
-    if (points>=autocost){
+    if (points>=autocost || points==autocost){
         points -= autocost
         autoreward += 1;
+        autocost = autoreward * 1.5 * 200;
         setInterval(AddAutoScore, 1000);
         UpdateUI();
         AutoCounter.style.visibility = "visible";
@@ -131,20 +177,90 @@ function AutoSave(){
 }
 
 function VirusMinigame() {
-    
+    const Alert = document.createElement("div");
+    Alert.classList.add("legalentity");
+    Alert.innerHTML = `
+    <div class="legalentity-header">
+    <p>Virus Alert!</p>
+    </div>
+    <div class="legalentity-content">
+    <h1>Warning!</h1>
+    <p>Your system has been infected with a virus! Click on the viruses to remove them before they steal all your points! Click on the antivirus to defeat them!</p>
+    <button onclick="">Got it!</button>
+    </div>
+    `;
+
+    Alert.querySelector("button").onclick = function() {
+        document.body.removeChild(Alert);
+        StartVirusMinigame();
+    };
+
+    document.body.appendChild(Alert);
+}
+
+function StartVirusMinigame() {
+    // Starts the virus minigame by creating viruses at intervals
+    gamey = setInterval(() => {
+        CreateMinivirus();
+    }, virusInterval);
+
+    setTimeout(() => {
+        EndVirusMinigame();
+    }, 30000); // End the minigame after 30 seconds
+}
+
+function EndVirusMinigame() {
+    const AntiVirus = document.createElement("div");
+    AntiVirus.classList.add("legalentity");
+
+    let extraPoints = Math.floor(points * 0.25); // Reward 10% of current points
+
+    AntiVirus.innerHTML = `
+    <div class="legalentity-header">
+    <p>Antivirus.exe</p>
+    </div>
+    <div class="legalentity-content">
+    <h1>Antivirus Activated!</h1>
+    <p>Click to remove all viruses! Have points ${extraPoints} for the troubles!</p>
+    </div>
+    `;
+    AntiVirus.onclick = function() {
+        const viruses = document.querySelectorAll(".virus");
+        viruses.forEach(virus => {
+            document.getElementById("Game").removeChild(virus);
+        });
+        clearInterval(gamey);
+        points += extraPoints;
+        virusEventRequired += 2000; // Increase the points required for the next event
+        UpdateUI();
+        document.body.removeChild(AntiVirus);
+    };
+
+    document.body.appendChild(AntiVirus);
 }
 
 function CreateMinivirus() {
     // Creates a small virus that steals points over time
+    virusInterval = Math.max(300, virusInterval * 0.9); // Decrease interval to increase difficulty
+
+    let EvilPhrase = VirusPhrases[Math.floor(Math.random() * VirusPhrases.length)];
+    let TitlePhrase = VirusTitles[Math.floor(Math.random() * VirusTitles.length)];
+    let NamePhrase = VirusNames[Math.floor(Math.random() * VirusNames.length)];
+
     const virus = document.createElement("div");
     virus.innerHTML =`
-    <h1>Hello Sucker</h1>
-    <p>Let me steal your pityful points!</p>
+    <div class="virus-header">
+    <p>${NamePhrase}</p>
+    </div>
+    <div class="virus-content">
+    <h1>${TitlePhrase}</h1>
+    <p>${EvilPhrase}</p>
+    </div>
     `;
 
     virus.classList.add("virus");
 
-    // Style the virus
+    // Place the virus at a random position
     virus.style.top = Math.random() * (window.innerHeight - 100) + "px";
     virus.style.left = Math.random() * (window.innerWidth - 100) + "px";
     
